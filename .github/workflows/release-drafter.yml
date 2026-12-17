@@ -26,6 +26,7 @@ jobs:
     name: "Auto Label"
     if: github.event_name == 'pull_request'
     permissions:
+      contents: read
       pull-requests: write
     runs-on: ubuntu-latest
     steps:
@@ -33,6 +34,8 @@ jobs:
 
   version:
     name: "Resolve Version"
+    # Manual runs update the shared drafts, so only allow them from main.
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
     permissions:
       contents: read
     runs-on: ubuntu-latest
